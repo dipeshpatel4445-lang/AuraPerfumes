@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ perfume.title }} | Aura Perfumes{% endblock %}
+
+{% block content %}
+<div class="page-container" style="max-width: 1100px; margin: 50px auto; padding: 0 20px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+        
+        <!-- Product Image -->
+        <div style="text-align: center; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+            {% if perfume.image %}
+                <img src="{{ perfume.image.url }}" alt="{{ perfume.title }}" style="max-width: 100%; max-height: 450px; object-fit: contain;">
+            {% else %}
+                <img src="https://via.placeholder.com/400x500?text=Aura+Perfume" alt="Perfume" style="max-width: 100%;">
+            {% endif %}
+        </div>
+
+        <!-- Product Details -->
+        <div>
+            <span style="color: #c5a059; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; font-weight: bold;">
+                {{ perfume.category.name|default:"Luxury Collection" }}
+            </span>
+            <h1 style="font-size: 36px; color: #1a1a1a; margin: 10px 0;">{{ perfume.title }}</h1>
+            <h2 style="font-size: 28px; color: #1a1a1a; margin-bottom: 20px;">₹{{ perfume.price }}</h2>
+
+            <p style="color: #555; line-height: 1.8; margin-bottom: 30px;">
+                {{ perfume.description|default:"A long-lasting luxury fragrance crafted with rare notes to elevate your aura." }}
+            </p>
+
+            <!-- Corrected Add To Cart Link -->
+            <a href="{% url 'cart:add_to_cart' perfume.id %}" style="display: inline-block; background: #1a1a1a; color: #fff; padding: 15px 40px; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; border-radius: 4px;">
+    Add To Cart 🛍️
+</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

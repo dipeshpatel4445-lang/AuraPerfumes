@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout | Aura Perfumes{% endblock %}
+
+{% block content %}
+<div class="checkout-wrapper">
+    <div class="checkout-header">
+        <h1>Express Checkout</h1>
+        <p>Please enter your delivery and payment details to complete your order</p>
+    </div>
+
+    <form action="{% url 'cart:place_order' %}" method="POST" class="checkout-form-grid">
+        {% csrf_token %}
+
+        <!-- Left Column: Customer & Shipping Details -->
+        <div class="checkout-fields-column">
+            
+            <!-- Customer Contact Information -->
+            <div class="form-section-card">
+                <h3>1. Contact Information</h3>
+                <div class="form-row">
+                    <div class="form-group col-full">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="your.name@example.com">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipping Address -->
+            <div class="form-section-card">
+                <h3>2. Shipping Address</h3>
+                <div class="form-row two-col">
+                    <div class="form-group">
+                        <label for="first_name">First Name *</label>
+                        <input type="text" id="first_name" name="first_name" required placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label for="last_name">Last Name *</label>
+                        <input type="text" id="last_name" name="last_name" required placeholder="Doe">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-full">
+                        <label for="address">Street Address *</label>
+                        <input type="text" id="address" name="address" required placeholder="House No., Building, Street Name">
+                    </div>
+                </div>
+
+                <div class="form-row three-col">
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required placeholder="Ahmedabad">
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State *</label>
+                        <input type="text" id="state" name="state" required placeholder="Gujarat">
+                    </div>
+                    <div class="form-group">
+                        <label for="pin_code">PIN Code *</label>
+                        <!-- views.py સાથે મેચ કરવા name="pin_code" કર્યું -->
+                        <input type="text" id="pin_code" name="pin_code" required placeholder="380001">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-full">
+                        <label for="phone">Phone Number (For Delivery Updates) *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-section-card">
+                <h3>3. Payment Option</h3>
+                <div class="payment-options-list">
+                    <label class="payment-option-card">
+                        <!-- views.py સાથે મેચ કરવા name="payment_option" કર્યું -->
+                        <input type="radio" name="payment_option" value="Cash On Delivery (COD)" checked>
+                        <div class="option-details">
+                            <span class="option-title">Cash On Delivery (COD)</span>
+                            <span class="option-desc">Pay cash when your luxury perfume arrives at your door.</span>
+                        </div>
+                    </label>
+
+                    <label class="payment-option-card">
+                        <input type="radio" name="payment_option" value="Online Payment / UPI">
+                        <div class="option-details">
+                            <span class="option-title">Online Payment / UPI</span>
+                            <span class="option-desc">Pay via GPay, PhonePe, Paytm or Credit/Debit Card.</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Order Summary Side Panel -->
+        <div class="checkout-summary-column">
+            <div class="checkout-order-card">
+                <h3>Your Order Items</h3>
+
+                <div class="checkout-item-list">
+                    {% for item in cart_items %}
+                    <div class="checkout-item-row">
+                        <div class="item-img">
+                            {% if item.perfume.image %}
+                                <img src="{{ item.perfume.image.url }}" alt="{{ item.perfume.title }}">
+                            {% else %}
+                                <img src="https://via.placeholder.com/60x70?text=Aura" alt="Perfume">
+                            {% endif %}
+                            <span class="item-qty-badge">{{ item.quantity }}</span>
+                        </div>
+                        <div class="item-info">
+                            <h4>{{ item.perfume.title }}</h4>
+                            <p>{{ item.perfume.volume_ml }}ml</p>
+                        </div>
+                        <div class="item-price">
+                            ₹{{ item.get_total }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="price-breakdown">
+                    <div class="breakdown-row">
+                        <span>Subtotal</span>
+                        <span>₹{{ subtotal }}</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Tax (18% GST)</span>
+                        <span>₹{{ tax_amount }}</span>
+                    </div>
+                    <div class="breakdown-row total-highlight">
+                        <span>Total Payable</span>
+                        <span>₹{{ grand_total }}</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-place-order">Confirm & Place Order</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

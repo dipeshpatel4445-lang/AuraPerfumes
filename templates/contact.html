@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | Aura Perfumes{% endblock %}
+
+{% block content %}
+<div class="page-container" style="max-width: 1000px; margin: 50px auto; padding: 0 20px;">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h1 style="font-size: 36px; color: #1a1a1a; margin-bottom: 10px;">Get In Touch</h1>
+        <p style="color: #777; font-size: 16px;">Have questions about our perfumes? We'd love to hear from you.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px;">
+        <!-- Contact Details -->
+        <div>
+            <h3 style="font-size: 22px; color: #c5a059; margin-bottom: 20px;">Contact Information</h3>
+            <p style="color: #555; line-height: 1.8; margin-bottom: 20px;">
+                Reach out to us for orders, custom fragrance inquiries, or general support.
+            </p>
+            
+            <div style="margin-bottom: 15px;">
+                <strong>📍 Address:</strong><br>
+                <span style="color: #666;">Aura Perfumes Headquarter, SG Highway, Ahmedabad, Gujarat - 380054</span>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <strong>📧 Email Us:</strong><br>
+                <span style="color: #666;">support@auraperfumes.com</span>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <strong>📞 Call / WhatsApp:</strong><br>
+                <span style="color: #666;">+91 98765 43210</span>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div style="background: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #eee;">
+            <form action="#" method="POST">
+                {% csrf_token %}
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; font-size: 14px; margin-bottom: 5px;">Your Name</label>
+                    <input type="text" name="name" required placeholder="John Doe" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; font-size: 14px; margin-bottom: 5px;">Your Email</label>
+                    <input type="email" name="email" required placeholder="john@example.com" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; font-size: 14px; margin-bottom: 5px;">Message</label>
+                    <textarea name="message" rows="4" required placeholder="How can we help you?" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+                </div>
+                <button type="submit" style="width: 100%; background: #c5a059; color: #fff; border: none; padding: 12px; border-radius: 4px; font-weight: bold; cursor: pointer;">Send Message</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

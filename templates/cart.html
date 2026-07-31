@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shopping Bag | Aura Perfumes{% endblock %}
+
+{% block content %}
+<div class="cart-page-wrapper">
+    <div class="cart-header">
+        <h1 class="page-title">Your Shopping Bag</h1>
+        <p class="page-subtitle">Review your luxury fragrance selections before checking out</p>
+    </div>
+
+    {% if cart_items %}
+    <div class="cart-grid">
+        <!-- Products Table -->
+        <div class="cart-items-container">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th class="th-prod">Perfume</th>
+                        <th class="th-price">Price</th>
+                        <th class="th-qty">Quantity</th>
+                        <th class="th-subtotal">Subtotal</th>
+                        <th class="th-action"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr class="cart-item-row">
+                        <td class="td-prod">
+                            <div class="item-info-group">
+                                <div class="item-thumbnail">
+                                    {% if item.perfume.image %}
+                                        <img src="{{ item.perfume.image.url }}" alt="{{ item.perfume.title }}">
+                                    {% else %}
+                                        <img src="https://via.placeholder.com/100x120?text=Aura" alt="Perfume Image">
+                                    {% endif %}
+                                </div>
+                                <div class="item-details">
+                                    <span class="item-brand">{{ item.perfume.brand }}</span>
+                                    <h4 class="item-title">{{ item.perfume.title }}</h4>
+                                    <span class="item-spec">{{ item.perfume.volume_ml }}ml · {{ item.perfume.get_fragrance_type_display }}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="td-price">₹{{ item.perfume.price }}</td>
+                        <td class="td-qty">
+                            <div class="qty-form-inline">
+                                <!-- cart: નેમસ્પેસ ઉમેર્યું -->
+                                <a href="{% url 'cart:cart_decrease' item.id %}" class="qty-btn-minus">-</a>
+                                <span class="qty-count">{{ item.quantity }}</span>
+                                <a href="{% url 'cart:cart_increase' item.id %}" class="qty-btn-plus">+</a>
+                            </div>
+                        </td>
+                        <td class="td-subtotal">₹{{ item.get_total }}</td>
+                        <td class="td-action">
+                            <!-- cart: નેમસ્પેસ ઉમેર્યું -->
+                            <a href="{% url 'cart:cart_remove' item.id %}" class="btn-remove-item" title="Remove">&times;</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="cart-navigation">
+                <a href="{% url 'perfume_list' %}" class="btn-continue-shopping">&larr; Continue Exploring</a>
+            </div>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <div class="cart-summary-sidebar">
+            <div class="summary-box">
+                <h3 class="summary-heading">Order Summary</h3>
+                
+                <div class="summary-details">
+                    <div class="summary-line">
+                        <span>Items Subtotal</span>
+                        <span>₹{{ subtotal }}</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Estimated Shipping</span>
+                        {% if shipping_fee == 0 or not shipping_fee %}
+                            <span class="badge-free">FREE</span>
+                        {% else %}
+                            <span>₹{{ shipping_fee }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="summary-line">
+                        <span>Estimated Tax (18% GST)</span>
+                        <span>₹{{ tax_amount }}</span>
+                    </div>
+                    
+                    <hr class="summary-divider">
+                    
+                    <div class="summary-line line-total">
+                        <span>Total Amount</span>
+                        <span class="final-price">₹{{ grand_total }}</span>
+                    </div>
+                </div>
+
+                <!-- cart: નેમસ્પેસ ઉમેર્યું -->
+                <a href="{% url 'cart:checkout' %}" class="btn-checkout-now">Proceed To Checkout</a>
+
+                <div class="trust-guarantee">
+                    <p>100% Authentic Products & Secure Payment</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Empty Cart Screen -->
+    <div class="empty-cart-state">
+        <div class="empty-bag-icon">🛍️</div>
+        <h2>Your Shopping Bag is Currently Empty</h2>
+        <p>Explore our luxury collection of artisanal perfumes to find your signature scent.</p>
+        <a href="{% url 'perfume_list' %}" class="btn-primary">Browse Perfumes</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
